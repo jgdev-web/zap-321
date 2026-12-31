@@ -1,9 +1,9 @@
 /* Mode hors ligne : les fichiers du jeu sont gardés sur l'appareil.
    La copie gardée s'affiche tout de suite, et se met à jour en arrière-plan quand il y a du réseau
    (une nouvelle version apparaît donc à l'ouverture suivante). */
-const CACHE = 'zap321-v1';
+const CACHE = 'zap321-v2';
 const ROOT = new URL('./', self.location).href;
-const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'].map(f => new URL(f, ROOT).href);
+const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'].map(f => new URL(f, ROOT).href);
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
