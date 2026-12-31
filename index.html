@@ -190,6 +190,7 @@ td+td{text-align:right;font-variant-numeric:tabular-nums lining-nums}
     </div>
     <p id="outHint" class="mut"></p>
     <button id="start" class="wide primary">Commencer</button>
+    <p id="offline" class="mut" hidden>✓ Prêt à jouer sans réseau sur cet appareil</p>
     <h2>Règles</h2>
     <ul class="mut rules"></ul>
   </section>
@@ -829,6 +830,15 @@ drawBoard();
 buildPads();
 load();
 renderSetup();
+
+/* Mode hors ligne (site en ligne seulement, pas depuis un fichier ni un aperçu) */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.ready
+    .then(() => caches.match('./'))
+    .then(copy => { $('offline').hidden = !copy; })
+    .catch(() => {});
+}
 </script>
 </body>
 </html>

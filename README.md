@@ -16,3 +16,6 @@ Trois modes au choix pendant la partie : **Cible** (toucher la zone), **Clavier*
 
 ## Installer sur l'écran d'accueil
 iPhone / iPad (Safari) : Partager, puis « Sur l'écran d'accueil ». Android (Chrome) : menu, puis « Ajouter à l'écran d'accueil ».
+
+## Hors ligne
+Ouvre le jeu une fois avec du réseau : quand « Prêt à jouer sans réseau » s'affiche, il marche sans connexion. Après une mise à jour, la nouvelle version apparaît à la deuxième ouverture avec réseau.
