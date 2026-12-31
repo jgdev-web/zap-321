@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10291f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>321 Zap</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23ff6b57' d='M57 4 18 57h26l-9 39 47-58H56z'/></svg>">
+<style>
+/* Police Poppins, SIL Open Font License 1.1 (voir LICENSE-Poppins.txt) */
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAB0YAAwAAAAAO9gAABzGAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGx4cLgZgAIFUCuRIzn4LgzYAATYCJAOGaAQgBYMCByAbgS6zom6QWkJk/0UCb0j9IzEhRgSJRai0FscJFuNEHNBl02+zz2UGMN73Xh9j2Z4zjZBklue/34/fOvs+XNP/UL2LaLNEiRoZqmdr4tMJ1SQUTWZ3iJ/TPwheMfAQQxIiRsQIgSiEABGII5YQCEEtmP1Sh9XQymPUViortD7/66zzlpnXp9BD/967NTeWVDBPhcYvF0TyUvj/6f73Z5Iri71neBSVV3QsihY60clMhEvwi3nAk/amRb6JVFp5XlD/agrWOaTOAZr02v/pLNsxHbCP0S8VUBuHapWpwzXPfnkljcazJ8OCV4veA+2h7SXtoaSQd0POhbBMiWQI2MEDxOqSGqhL0QEXTc9mU8srgcNlrAE5JNK4+qL8a62yWtzzdFOGOMg4gIDSCiqIyStbqAATwcF5bNqSpgN+vAB6Bw4hvigM4kOPF9fTBXqUz3NNHT98aKW5whvIuRgAO6uEOoZe6VA23ivXOCu9/ZAsAxwFFs3xCv8/rWhwpWYEOA8LZVmuA0a0jAugkdmeelRuL9foEt6e3AiYot2LopU2V3Inn+WLkUBUOAqBwqBiUTyUBHUTXYjZjgmyFle6UY521UzYgQpFwb25v6lW/9av9Rt9vFf9N+vWPq/9urq0em717Oqp1YXVydXxVfyD8/fv3L8FPLzSN25GD9v7BEw5DMyUZ2zTgfpKaB6vCsabJw+wDENsMs+PehjP3vsoUczpYU2Y5/UF9UCexqcOHl1vniAF1xZ2IE/ecsdwo6MhnnECk1TPfssLWIEV91EWWNf7pomeRytGkMEqa8xAlQg8pYcHgRaLUqo3dDeNMIyHIreevmwe7jg1VA3ZUgKy5N/Tx8CY1tX1syPTOOnZkJ5JGcl716nyaKyGVkBCkmpbsFLpyJQgHZY05FVj6N3TrCq/tj/8SmLYWhbAhz+PMGwiSvyq8xW8rUdxQhYl0KyAO0rRZz3ckWV4fAUeK60D878p3jsSzDkmClFzgyLZJ+GVhDdX/KU9qOrmGOmFL6y+qf6E8oMdsnBGtN2WAqUeeir2pFVEX3jwZ625xI07ko9OhAIOVlYpSmMEHmttfsAGboZK1BNBOHOO1VmpXLJUGyg1Gzm4fQM2X4aS6ghW7MbJ0jZ4Gw2zMdfgZQaei3vooJl83O/v8nuhDFVEq6tpc8i+0i+uzg1RKD/JbI/mD6t/pXz3czrVrxBEqv33+JOKza/2wzdH1nm6CN46f+rI0e6GQCE+k9DHyBpHSPsHk81jrzlspBXz2aX/tpgr00G3TW7tGludsdEFwBR3nM2NaHUZXFU2yxffIJ5e8sFLqs+xemNQA30XynKSDa+GDCiGtM4sCy3PvwACsYW895Tqa0uuChvTEZrvb1Rr/rIm3jBaQUIBvvuA0riMWH2xzcuRa2XOJQRZtN0MAdfgVNt3JZSn9piEikprLD5zjqiDt4O2XDoqMq1xnjYqZKLaKok5Iwv/PUS5hRPnxxYBPIbk824t+9tIC+W+8MD30LRhBu09UIoAznCFkaKEDer590Qha3tzrtEWOQdwafy7m1TdNUaGhh2+6Mx/xs2q8NwAKgVeUsmX1baOGNDvDeEvpRe0ZkLAXCgQI+eoFKKpJwfo7iZtmqCMvOJGXnZj0UGoa2IYmDDvaHhzEDR+oquGJm3RZVy7zlP0Qg4Vh2IwZiXZGNb/zFwX8oo8n1XgX4JW8vses4QWWvzfDVETbnVvsFlgJo9+MyhWgkltZ+Z0WbLeOcHGCUfHqXr21LqKfSj5H/KL6lfRGJCjEHTQhcqDsc/AkEEQ6cNiOVZwkB8KgTQeAkk2roBxFlnKyDNOilig0gvZrwppSKtq5JCgR9ETVh3kgVVasQ9l/FzSNIyqxKkJk2riqMP7iGH9wXPS987B18FaQTW5aROmu+S1kjWVgsoLEs76PV0/+nkue+RKcCh1Ib9w9pAFCKGI0kIp8ukJCL83UVjgwXtf1xCoFS7t0NgcMPDm1VAIhSe/bOnSwlCizoWJVgeljhRKAOtCxo0R8ATvSv5fjlkdlY2BNHhLTTa5vU1oWSB6yQH6FBhoTQ8hbsrVk37cwwWUl49UP1/jLUuiqUyarQsdP+hp9NN1ouK+szie8DjyiTEFfQXXSCFE4rYCKX1UTA+Emi82RcM1GeEmXkf3I1tR2tg9Q9Pss3Os5Ipnhyg6qYgSAfmEglz3AyxoldMiVvyoQJ+3TkrIMgnYBysJkTH1aSCqhPpZQOTkaFQ3AucsN33seHKXauVpdU+dT+15lbNLk0hHE7qIZYJrx1lMn6a0Kfppk+2i3cfWDQasbA+hi9B2jltOpdtvdS/hS99Zlc7FctlHWPUtVdH7VLd4sfjDmCBs69puip0lxUlOmS0Bi/A9eIgBBgj5c1qSGoNNlf9tMi0YepXGzWwofa8TAZE6Pi6XXCLpnKTTlXvCaiGaCoGPF3iEK/AybA20XuEVNrrC6nqNHGbwWr7UY9MBZAD1geiM5pTqR+pTDeUX2Z1dplZaks8EcULrLY6YGzOYJNuRPS3DZtEqoRdZY/oLDiVYptL/5Ox3xX/JzVbYKBuPX1L6MS5adVIsCiC4sSnxhAJ/bqt05FZ53x1TGqDfdgxddBDaW2oa/+LF7e6Q5KNPurQ+re0MZm6npWu+fB3hSOXfOMULegqdZY6TZLe5ywajuBGpyd+HMj0fvIpnj1t/gV0hPrpXqBQ4MwcsNo/J2jC+lnAflks9WH7PsUzP4p4MG21JuC/7FIbXuPwNdzNsVHyIztzexcx/pCRRLPGXhuHRTfRa49rDuCWkzYdSeCO6WLvoPu5dC/TQz4U4Tk9XPT1aEvWRuucj/yYgskHkXTJdP2qofs5i+hG3eyFCMtk15IcGlJr/XWDeq2tNbhBL9lpJ/y4NUr/hRLjW4ryPOjlTwdzz6jrc2kEuLlqdYbslzJDd8O45RR+vZ3j/8DbT+pK+DzW/jPtWGzvsOGz3sehB6js+0ECPOiX/km908n8KvVvvB24p7fn4Wn4sKZkB1syDIrl0oA3D+IFf9k1C7CWqd0uedPlAHrPRvdKn3N5ceLdMVIdkUmXImDOGF6hZQrNhE6rO2sTn21B8SylabMBmD+VJOwnFk1ilBZNfatUUHG9JCo190VBu1iOCx6EAzsIJQkZ+KFpNdpzPHffHx+Wi3e/B4npJxF4ctocINmhRG7+oaajyLh1483xEV+PkBOrAUdB5COyZPMaMT55B7j5KdL6oa50UzJ9PxHmQuYdjqeApPdUiTamfuxxmXTJTD6t2WGKk2hRzn7PURy1S232bSn2sF7LefUkTbIySaRSusK/eHn7lYeREcww8HPw7BhDVFn1qqlmvVpsVWbT5Q51X5/i9hw1SCTVkHCOlMRvMXL5oGJW4o9gnCWZXCNCLhHkp/eoGhigvKVnmkKGPmKLo8eoCskSaS6Not00FvB0a+m9w0MvvnJwPdHLSIUr2yejjc7PtzJf2yaMTY6fpDlg/cKOmLObkggtfYj2+1W6rwkxOOCMKbVtPgC13txJelYnJs2TfS8dzOK8snKz7k+VZwL4ldnEzvjmOX1qoD3XXhbgLDAllzfgmLKfElh3W3RDWDThbF89On12cWDw3fW4RPDtUgXByESDPdw7iI84tbb1VNSeegIjpub1nT3hhsYpdHCwilEul0BVLthh8qFSf7j+WBITzjgR9dpYPFDPo/MxKm6qKFWeNjT3OmPPQSaoqmdKGxqaCsvGlyuzNw887AKu+u6ZK6YhnGTnJSZoVr64kvVTIySlnKhvH6mD18xsek7ELMdQ3xahhVPzXpOiGqFgV+higuof4N69e1uzRdEFdG8aPrR0HZAlniCmPwCsLxKSyxLrugcbMOlZiPuVYzic4yud02hMy5rRj7twHYJRbG8OlFQCHRoOlF9S3uFJ4zsoE1WTDtfMr7RdHlCU8Rq7iSNPVLgpVSiNGkylBFLBu/Md4ak3G3vUNkF0qY7ENVQyttpJBeVksesa8kWtKkMtLmplKJWEocuH+OFU8hX7FYn+Lw/4XG7uG7Xl7FwnfS6UW44ndZPCkT8UkWB05SjRFVMjg2JWpAmclX7Wn7sK5LvLxCn1emoPPyecdbl3ZTqTGE4nRZEI0FcA63/zC9fv4rS/agRrcfup+yvowHQh5H7N+FKDu205XSU6zvQh4pe7zuiRQZcbQo/SY6MaoKTgrv5yjqvh1Uv+/P3jplCHnaGkWb7w6O4MpiTu/pMczUnUGVQq/s1SVrPu8Z4jwD3ozEUulN2fW7HR3Vy6V2S5XNo30dhSqosLL8/HN1Qt661T5/tGnf40m1ViP19EYE5rIVTLQIWjwuMUnruXc2vKdteXzWS+yZQGwmFJyEgzNJRXyFUFZY75OKFLnrnEr8beio2/jK4+f/D4mxp/Q+lI7QL1mnD5qKmk70x1ZdUWZRqJl5DstlnxnBi2NpLwSWXWmq63kqMk4ZQfnluf0psN2m+nIvL7Cd8U3K66sND+/rCxffUANfmSMfdfz3SRscHFlcRD4LA8i9tzrvQeHVsCWBxhZNFVbWG7Ot5dbErMT+Z+21x6hmJzDYoN92mSasttN01Mme/tCU0QZOLS8AqED0NAKtCNgB/hx99lcAc+W77taGxyu3rbak0QBBhkSex989AuTBa1AjJ/i39iiDysGP3av9gyvQIC5a2UFmjs4O3Robh5aefPWdze+A2ehyNNnoBUo8uw5CMT6zJrzZm22vJlZc2HhrDlnxmbLnZ0xF2pfKnJZrEUVuqwiZ47+RGcB3WF2UU1CtuM/aCVIV8PlFid/qV/D49do1tNWQGswNjbEFkrSmxR7RNSJi9SWPjVLpywGzI77xfmjH1Jbuz+KhLJ0Z1rwVFCL20H5DY/7jeIAv/s00RT5HpIl1icxsWeR4eiY38SBWXEJ6uSC0YrqWjlOvAoubbsXjcxEYp6Jg8TBuriEjESBIL+GmwFYy4OXmRDz8iD4bnk2MUEsECSKE2ehmZwMd1+SVtslUnblzIC7y38t3zP7cenlbYvbgCh5ZWn5Xdc7Ne+8e2b5QtF66/qVhvXidfDr2L22ezdWi74zvDbyQcsHN+7n/2AG+5cff/Qj9GNX6EZ/TF8MeDJMHnnYRThFtB8DwsXjQyOqkWFiAbhxeeuq771LHL7YvkNE8MbswqPw+YfhC/t14BputnwW/PNG/cOiXhDhFLldUinfQKnPgMhQRt+0InyJSybqyp4SylLi42UKkUiWqvoUEQDCSOFJK3G1kp2dVFyyG9n15L506FvI+0mfTMHgy6LH5ZanikCEU+Zul2pKR5xBhUuuZApbIZHIx1GSXUtB+aMuu6ZdKnPrNWdgm0j7YNC3UGZDc0Gky6/0jeuOnyeIepfuKfROmkTTIZW79XqZW3edVt0mlrXpFonEcyTClBNkHbEchY4Kx4RbbXWO6h2d455VRG8LSGOOcE1JKkFra4q1daI2oPBExytE5q/ijD49tVeabc0yoft9b/zT+Jp2l+wkhXOIRjvEoUDfQh57jAQOKLH1YHE9JGLP9vJMOi4ZIoPiP1ck65TNZrKKx+PgdWGNENh94qef723rxPGvP/gh5Kcg8OM330LfAtbXjOa2StlJCmuITh9iUX6+V4gMyXZpcczEAuaZdwq5fPAkvtYEnFuu1D16PBv85NslTXXrs5Vd3VKNRrBq2dlpXT1rPupuiVwsTpbT6EkyiViEKPDw1iNsmMJrxjNQeg0QB8rIZJe4axVSpjZ6pyj7l5J5QxPHlNTIJW7tFInYjkS0J5BIgnYEYoxEAj7rRgb7PEX0XAqDyJAVfOxbRUvKZp4gPolC4QJDg9uWMxDcZC6VkV5Ckpc22vyyDgumohDPA0Ox5gcqBE/iT2OllRAkoHbnuN5qM9nuS8YkA9BA5VjlalgdHBSRyFDaHgORJcrnMMtSHGCj6wHnSOPo0m3SB+On/gJgPibvIy3rS02lV/aToPQx69j5nBHVCBhwTBonL12AX9l6zTFhnLh0OfRqIGggBX3DvtgR8XX41U5LhwV8OfJ49MzAD6Hfj54cAKYZj3vREf4Zvv7ZUVm2HL1iBIt6NTLYV+WXh2Az5EZPE0PGQfjl+SpDIq+gsCMKvS2nCg94+MiMCMwnHuD7Tug0BErCPsFIcGWPuxIZ4qs8PYchM3kaGXL2KFVw5KuurBWNvucxAEjCktJ0FMazLXI7yy+pY1uFbTs0ymN0U4J/Uht4yN/dehBJG0RKfTGedP8SsPSsNR/y0TSVGH3VIrXLv3XI5RLiv8EnHMFR3SGcIp4r4vFk/8YDpbtvPUT7E8Eq9XTWqLeLuRJBoTNeXtvSBis6FNIehztNDTk1e77mIAyL1CLAIwEpKyn5xVQb+8wL9SjZJBDCG/Bv7DUG/d2kA5acRUo8oz6Ow02gkBM43AEk8DteVHME/Het+vU+qO/16mv/HQE1RWOBN/pZfaxrwGc3BZqETgZ9fpECP0xmPEttI8mLG0pgWSdgEhaHFnTqq5/VGK0hgU5Pr5XxWnPS6KlNdfK30ei3Y2Mf0oP4sgkkchKJmkAhTzhjrQe/vnbEZJix22XoEbPNVgx5TTYDuztFNmAxywa7U41GYFXMlj0+641CVRGLUyyRMObDJMqoMm5J2Q3oMftZrP0xYXElu7coK/WZIFRBUCsJ5PROojvPja9QUdMIBDW7J+YSCnU55loDnQ3aRdfvcPbiVPGv5QF7L/lAPVe6QOLrBSxWfqKQVcBKYqLEsQuEiez89WnlDVl6hQKOn7yzGSF0tQab4pOq+NAVtRdZuwO+dcvmrXAw8VP9znoQWliVZ7VW5mm1lQWWBCuRoWaHxi0jkMsEwttIxAIBDBflLu5f37/YjT2wWDddd9KDl28uFjHzmlKqYzbd3xAR1RlnkqoUyiRSdNY6CO7WSjVSHY+MZD6HpexIIOtZiixdIreXjNi8Zes20XYMB45Fb17fAhc2g38uPiyqf1gD6khkSDOQTeaG6Dee5MSzfKBpVCAUjG4LUTt4tDweSfm6HdUusBqt4nC5ah53Mqc7kL95My9Q7rYRwQ5L4XKeew2ESumZFpJAAIwYJjNebSGvq2wm09XMHbETSMQgDtuERE7GgoHY7MXDTkXs4scwwIprYXmdy3PjSoZ34IRu4U3J+JdnP8VNd6s600GhRcANheX+rXMvnRYnXFTc0EWXrHC4W5e778vlfqOq0dRW/pF0GQu/HmCvKj0z1hNTgt4oMMLa+aDrweG1/uP1P/DrLpUsR/YfE8pnZeD03tzwVYcX7Wq3b8IysHt9Wo3+gznKiVx7ZpkOXFye1xsP223GI5rV5RuaOJYY6ptFKCvLJpc3T913YOxAnxq8Vjo0NDBY4RwY6ulxVYjU1SHnosPDYL/6MKlZfmR7W0E5+lqqvdC5SG6RZ2FZG61JKXbi1BlfzJeCvEurTj7qi17gIPZvAHTR7MIafrajF1o50VWuq+FwC0RfGl/g8S9o1lesgGqSlHbw9MpqqlBLI7WjMdk7fTdje9LgySoBk5lRQEwqbCrYYD4k1CIjbgeHIEAWQiEgIf9YHaoORG7HM5n0gJPBIGnbRuXhkmQ2GZdwYilQ11JmFOSQj2fOZB4zUriJfkurpDKOnvBG+lS6IKtJUSkRtmkWYzaLWfEUcbz7+aVEKOQBnwuoHnQtbddVlek2xmD93JtLtrTsq9Ufeg4IiJIkLphtaePdqRp1r0zlzs5WdLZJVIKxnI/tSPH7nsJDX+bAxZsbvcVyiUQqo1AlMn2qnAoCvvGUp/+Xu//FfjPUaAZCP05W1ST62HwFRW5R6V7+2iwga6GCarBM8aHjF2Zi9n7lh6hlz12ciqJJ5GKAji+T1irEbq1W7K6VS+18vRn6HXrx5FHSGALZTiSRqkrwjJTR7KTHs993fX/Qq/+UQpHe5Zl/yGyes9vNM4fNeUIbVi871e+FiS9yZdrIanfmsgJhlS+rm1VHTDquoYqXFxTjcYZSfIImU1lIUEqQy4sJCce3PNrFKLBEIs5nPrkkUYi/2FTQkuQhnUhBA7Nzk+r6yXSXuR6sHZAlMRjSJDZbqkiWJjXoZFDgyeAgKPD5sUEA/rA6eGNrmGFjjMUQsrvOU64HlXNjhDHAvD4/FhzO+OGZU64NNaBouUfadPGJisUNi4ZVnw4FbyipqtUfDLq7SxIsVhKHF6y4hboHPq4DPrYb45AKKFe3gWZgdZ+SZPpXbrVaz7pRFenGRL/tO/wTTRko59nOluV5IExKIo2qjCs5ZrrpF7jd76bxhD2NQBtYEP4YVagF/56Afw823i3Mqzxf3//6kvr9b2fuvGwpDL/cGLs4BkB8Alhkm7ePq6/LsNo+sv7H05b5wLayIwG+r3JEzxf72S7Ku557x9vc181yHS4NeM3vDhxXbMi7nntH2QAHo4PIFdvkXc+90/8Y4OjvGM0qB+SgP1hcMPCu597xLfd1VwY4vO/gcMU+865nd0RcHMcJJujkeMMmaduI3QUK73ruHWe5rxviOhwZ8JoPmcKqGYu8gHf9kDv+J42FfKK23ZgS4oXOVc9x528Px3umtsVxkGn0odsi5V2PwY4BQMrrp5gDHPYwAw7oLZF413PveHmAw6TDwq133u3Q44635yy2zcOqe32Fwl/bts9wZix4TSyitWsfHPnYJomg1gFGhdavNQ/X//IkKei9o7YmifVd0d23VgdsBfKk3a1ckKvbNX71PicE6lO764Lc40Kk8RCge/973PIG9e/J+hwSxuR+64aOKnkEK+KERHCP46N+K3BBGON8gVx5dvD+V0qbEJxhvfOIvQBHysOltWRwRZ4TBqKBmtOENp9xq1pYf6LuyYsxCCppnqiJOCNL84x+dTDA7f+kuAnBGabLi97//0hjzAeYF7CyzlZgVubuCOdDZwX0zfVqW+IBGMpn6f6BknyL4JsfDPYjwKvrJ14HgLdzWW+s/X9tesLLg44HX56B4Qf/o6hMOJTp9ncoNMyvI9/UU/5nH/o6K7degmu6HIHZhdhKIBtCtC/hCjb9gfZNsNTU4hdSeCQYFQ5XtwVkBKkaRYQvJlb4zKFliC5thAkBzwBWbLU2+IaZ0YPFzUWSREpMuPCBIyVf2ZrdTeM/0PmYSCSxKBp93r2wjcnCc2lFXwbaPpCHOm47dCptgWhkBWODT4bQXMfPZ/wHuLC8hUJH+EaHXusaG8YFFDblNkTbCLIqSkCOgYsqjBUwkB0V3VbTad3NyRXbv4rDDjL8LWCF0yYCXbrVghYyVDEJim8YN9X8WwGvpPFOY+/1ELKeMFcUgc6TpxUc9zRpgM9+0UkisHOjqk1plBDlEtA2gNj6SFhISHkHpfCIJ8DWbKDeje2aOoLqgKl6W8obBOQ6ZW6BFwG9uAL8LbDeFI2nt+1wjSmRFnSmGMxvrGhor/IpUKQJRhZWSPf+97zv8wWvObCE+rSRKg2eB2MBAPMVzV9omN0o6TaQeNKJHUZVkmjk06Z/SSf4HFhCYiFm6mwiJgCA+YIqTSVRDljoYRsVKB5apQooH+BfkxR/gaxNk8VoLFuLFpZILpLCtPiB8HqmKH/BlRpJ3p8enoAGF9hqRASJsS6OAA/AGzttVMuHB08IPoDjgMYTMI4JjMfgD4Cr+upJHjZrnOTJT+UkGBbeJC+hMJO8BQglPu1PEbCPS6VKpSrUIEnmUq4IAxkVFYPbFfVFSqEjk4EPdQNso5KaApxHq85UTEWaVHe5bOxqodBRPyIounfnxRqAkGoijjgt7BxJUqfEfqbVPIpTgjtSuYvwUByx3QNufJ0CZIVv1YnSjJRwIVKhqCVNZKGnIQ7M66X1R+gAAAA=) format('woff2')}
+/* Fond vert, accents blanc et corail */
+:root{--bg:#10291f;--card:#ffffff17;--line:#ffffff33;--txt:#fff;--mut:#b9cfc4;--zap:#ff6b57;--red:#d93a45;--green:#1f7a55;--cream:#eef2ee;--black:#161a19;
+  --pad-t:max(.6rem,env(safe-area-inset-top));--pad-b:max(.6rem,env(safe-area-inset-bottom));--pad-l:max(.7rem,env(safe-area-inset-left));--pad-r:max(.7rem,env(safe-area-inset-right))}
+*{box-sizing:border-box;margin:0;padding:0}
+/* La taille de tout l'affichage suit celle de l'écran (téléphone -> tablette) */
+html{font-size:clamp(15px,2.2vmin,22px);-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#0d2119}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 55%,#1d4a37 0,#0d2119 80%);color:var(--txt);font:500 1rem/1.35 Poppins,system-ui,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:.65rem;padding:.7rem .9rem;min-height:2.9rem;font-weight:700;}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:none;filter:brightness(1.25)}
+button:disabled{opacity:.35;cursor:default}
+.primary{background:var(--zap);border-color:var(--zap);color:#fff}
+button[aria-pressed="true"]{background:var(--zap);border-color:var(--zap);color:#fff}
+.wide{display:block;width:100%}
+h1{font-size:2.6rem;font-weight:700;margin-top:.9rem;text-align:center}
+h1 svg{height:.95em;width:auto;vertical-align:-.12em;fill:var(--zap)}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--zap);margin:1.4rem 0 .5rem}
+.mut{color:var(--mut)}
+#setup{max-width:32rem;margin:0 auto;padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l)}
+#setup>p.lead{text-align:center;margin-top:.8rem}
+.row{display:flex;gap:.5rem;margin-bottom:.5rem}
+.row input{flex:1;min-width:0;background:#0b1c15;border:1px solid var(--line);border-radius:.65rem;padding:.7rem .8rem;-webkit-user-select:text;user-select:text}
+.row button{width:3rem;padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.5rem}
+.seg.three{grid-template-columns:1fr 1fr 1fr}
+#start{margin-top:1.4rem;font-size:1.15rem}
+#resume{margin-top:1.1rem}
+ul{padding-left:1.25rem}
+li{margin-bottom:.4rem}
+
+/* Partie : une colonne en portrait, tout tient dans l'écran */
+#game{display:grid;height:100vh;height:100dvh;max-width:52rem;margin:0 auto;padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(7rem,1fr) auto auto auto;
+  grid-template-areas:"head" "scores" "slots" "msg" "board" "mode" "pad" "actions";row-gap:.4rem}
+header{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+header button{width:2.9rem;min-height:2.5rem;padding:0;flex:none}
+#turnInfo{font-weight:700;text-align:center;min-width:0;overflow-wrap:anywhere}
+#turnInfo small{display:block;font-weight:400;color:var(--mut)}
+
+#scores{grid-area:scores;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.4rem}
+.p{background:var(--card);border:2px solid transparent;border-radius:.65rem;padding:.25rem .3rem .35rem;text-align:center;min-width:0}
+.p .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.82rem}
+.p .s{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums lining-nums;line-height:1.15}
+.p .r{font-size:.72rem;color:var(--mut)}
+.p.on{background:#fff;border-color:#fff;color:#10291f;box-shadow:0 .3rem 1rem #0006}
+.p.on .r{color:#10291f}
+.p.on .bar{background:#0003}
+.p.on .bar i{background:#10291f}
+.p.victim{border-color:#ff8a8f;background:#c92f3c;color:#fff}
+.p.victim .r{color:#fff}
+/* Course vers le score à atteindre */
+.bar{height:.4rem;border-radius:1rem;background:#0005;overflow:hidden;margin-top:.15rem}
+.bar i{display:block;height:100%;width:0;background:var(--zap);border-radius:1rem;transition:width .8s ease}
+.p.drain .bar i{transition:width .9s ease 1.9s}
+.p.drain{animation:zapped .5s 1.9s 2}
+@keyframes zapped{25%{transform:translateX(-5px)}75%{transform:translateX(5px);background:#ff6b57}}
+
+#slots{grid-area:slots;display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:.4rem}
+#slots div{border:1px dashed var(--line);border-radius:.5rem;display:flex;align-items:center;justify-content:center;font-weight:700;min-height:2.2rem}
+#slots div.full{border-style:solid;background:var(--card)}
+#slots div.span{grid-column:span 3}
+#slots div.sum{border:0;color:var(--zap);font-size:1.15rem}
+#msg{grid-area:msg;min-height:2.5rem;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.9rem;line-height:1.25}
+#msg.bad{background:#c92f3c;border-radius:.65rem;padding:0 .5rem}
+#msg.good{color:var(--zap)}
+
+#boardWrap{grid-area:board;position:relative;min-width:0;min-height:0}
+#board{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 10px #0009)}
+#board [data-n]{cursor:pointer}
+#board.locked [data-n]{cursor:default}
+#board:not(.locked) [data-n]:active{filter:brightness(1.7)}
+#board text{fill:var(--txt);font-size:9.5px;font-weight:700;pointer-events:none}
+/* Fléchettes plantées */
+#darts{pointer-events:none}
+#darts .drop{animation:drop .28s cubic-bezier(.3,1.6,.6,1)}
+#darts circle{fill:var(--zap);stroke:#111;stroke-width:1.2}
+#darts text{fill:#fff;font-size:6px}
+@keyframes drop{from{transform:translate(14px,-22px) scale(3);opacity:0}to{transform:none;opacity:1}}
+
+/* Choix du mode de saisie */
+#mode{grid-area:mode;display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;align-self:end}
+#mode button{min-height:2rem;padding:.2rem;font-size:.85rem}
+#pad{grid-area:pad;min-width:0}
+#keys{display:grid;grid-template-columns:1.9fr repeat(7,minmax(0,1fr));gap:.25rem}
+#keys button,#numpad button{min-height:2.5rem;padding:0;border-radius:.45rem}
+#keys button[data-mult]{font-size:.8rem}
+#numpad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25rem}
+
+.actions{grid-area:actions;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:.5rem}
+.actions button{min-height:3.1rem;padding-left:.3rem;padding-right:.3rem;white-space:nowrap}
+
+/* Paysage : cible à gauche sur toute la hauteur, scores et saisie à droite */
+@media (orientation:landscape) and (min-width:540px){
+  #game{max-width:90rem;column-gap:1rem;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto auto auto minmax(1.5rem,1fr) auto auto;
+    grid-template-areas:"board head" "board scores" "board slots" "board msg" "board pad" "mode actions"}
+}
+/* Écrans peu hauts (petit téléphone, téléphone couché) : version compacte */
+@media (max-height:620px){
+  #game{row-gap:.2rem}
+  header button{min-height:2rem}
+  #turnInfo small{display:none}
+  .p{padding:.05rem .2rem .2rem}
+  .p .s{font-size:1.2rem}
+  .p .r{display:none}
+  .bar{height:.3rem;margin-top:0}
+  #slots div{min-height:1.7rem}
+  #msg{min-height:2rem;font-size:.78rem;line-height:1.15}
+  #mode button{min-height:1.7rem}
+  #keys button,#numpad button{min-height:1.9rem}
+  .actions button{min-height:2.3rem;padding-top:.2rem;padding-bottom:.2rem}
+}
+@media (max-height:350px){
+  #keys button,#numpad button{min-height:1.75rem}
+  #msg{min-height:1.8rem}
+}
+/* Grands écrans (tablette) : lisible de loin */
+@media (min-width:700px) and (min-height:700px){
+  .p .s{font-size:2.2rem}
+  .bar{height:.55rem}
+  #slots div{min-height:2.9rem;font-size:1.15rem}
+  #msg{font-size:1.05rem}
+  #keys button,#numpad button{min-height:3.1rem;font-size:1.1rem}
+  #keys button[data-mult]{font-size:.9rem}
+}
+
+.over{position:fixed;inset:0;background:rgba(6,18,13,.94);display:flex;text-align:center;padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);z-index:10;overflow:auto}
+.over .box{width:100%;max-width:24rem;margin:auto;padding:.75rem}
+.over .big{font-size:3.6rem;font-weight:700;color:var(--zap);line-height:1.1;overflow-wrap:anywhere}
+.over p{margin:.6rem 0}
+.over button{margin-top:.6rem}
+/* Gros éclair */
+#flash{overflow:hidden;animation:strike .7s linear}
+#flash .box{animation:shake .5s .2s}
+#flash .big{font-size:5rem;font-style:italic;text-shadow:0 0 1.2rem #ff6b57aa;animation:pop .35s .15s ease-out backwards}
+#flash p{font-size:1.3rem}
+.bolt{width:min(48vw,30vh);display:block;margin:0 auto;fill:#fff;stroke:var(--zap);stroke-width:5;filter:drop-shadow(0 0 1.2rem #ff6b57);animation:bolt .22s ease-in}
+@keyframes strike{0%{background:#fff}12%{background:rgba(6,18,13,.94)}22%{background:#ff6b57}40%,100%{background:rgba(6,18,13,.94)}}
+@keyframes bolt{from{transform:translateY(-130%) scaleY(1.8)}to{transform:none}}
+@keyframes shake{10%,50%,90%{transform:translate(-9px,3px)}30%,70%{transform:translate(9px,-3px)}}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#flash,#flash .box,#flash .big,.bolt,#darts .drop,.p.drain{animation:none}}
+table{width:100%;border-collapse:collapse;margin:.6rem 0}
+td{padding:.35rem .25rem;border-bottom:1px solid var(--line);text-align:left}
+td+td{text-align:right;font-variant-numeric:tabular-nums lining-nums}
+</style>
+</head>
+<body>
+<main>
+  <section id="setup">
+    <h1><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M58 3 8 92h32l-14 65 66-97H58L86 3z"/></svg> 321 Zap</h1>
+    <p class="mut lead" id="lead"></p>
+    <button id="resume" class="wide primary" hidden>Reprendre la partie en cours</button>
+    <h2>Joueurs (2 à 8), dans l'ordre de jeu</h2>
+    <div id="names"></div>
+    <button id="add" class="wide">+ Ajouter un joueur</button>
+    <h2>Score à atteindre</h2>
+    <div class="seg three">
+      <button data-target="321">321</button>
+      <button data-target="421">421</button>
+      <button data-target="521">521</button>
+    </div>
+    <h2>Le zap compte</h2>
+    <div class="seg">
+      <button data-zap="dart">Chaque fléchette</button>
+      <button data-zap="volley">Fin de volée</button>
+    </div>
+    <p id="zapHint" class="mut"></p>
+    <h2>Pour finir</h2>
+    <div class="seg">
+      <button data-out="single">Simple</button>
+      <button data-out="double">Double</button>
+    </div>
+    <p id="outHint" class="mut"></p>
+    <button id="start" class="wide primary">Commencer</button>
+    <h2>Règles</h2>
+    <ul class="mut rules"></ul>
+  </section>
+
+  <section id="game" hidden>
+    <header>
+      <button id="quit" aria-label="Retour au menu">‹</button>
+      <div id="turnInfo"></div>
+      <button id="help" aria-label="Règles">?</button>
+    </header>
+    <div id="scores"></div>
+    <div id="slots"></div>
+    <div id="msg" aria-live="polite"></div>
+    <div id="boardWrap"><svg id="board" viewBox="-110 -110 220 220" aria-label="Cible"></svg></div>
+    <div id="mode" role="group" aria-label="Mode de saisie">
+      <button data-mode="tap">Cible</button>
+      <button data-mode="keys">Clavier</button>
+      <button data-mode="total">Total</button>
+    </div>
+    <div id="pad">
+      <div id="keys"></div>
+      <div id="numpad"></div>
+    </div>
+    <div class="actions">
+      <button id="undo">↶ Annuler</button>
+      <button id="miss">Raté</button>
+      <button id="validate" class="primary">Valider</button>
+    </div>
+  </section>
+</main>
+
+<div id="flash" class="over" hidden><div class="box">
+  <svg class="bolt" viewBox="0 0 100 160" aria-hidden="true"><path d="M58 3 8 92h32l-14 65 66-97H58L86 3z"/></svg>
+  <div class="big">ZAP !</div><p id="flashText"></p>
+</div></div>
+
+<div id="ask" class="over" hidden><div class="box">
+  <div class="big" id="askTitle"></div>
+  <p>Dernière fléchette sur un double ?</p>
+  <button id="askYes" class="wide primary">Oui, c'est gagné</button>
+  <button id="askNo" class="wide">Non, volée annulée</button>
+  <button id="askBack" class="wide">Corriger le total</button>
+</div></div>
+
+<div id="stop" class="over" hidden><div class="box">
+  <p>Voulez-vous arrêter la partie en cours ?</p>
+  <button id="stopYes" class="wide primary">Oui</button>
+  <button id="stopNo" class="wide">Non</button>
+</div></div>
+
+<div id="win" class="over" hidden><div class="box">
+  <div class="big" id="winName"></div>
+  <p id="winText"></p>
+  <table id="ranking"></table>
+  <button id="again" class="wide primary">Revanche</button>
+  <button id="newGame" class="wide">Changer les joueurs</button>
+  <button id="winUndo" class="wide">↶ Erreur de saisie</button>
+</div></div>
+
+<div id="rulesBox" class="over" hidden><div class="box">
+  <h2>Règles</h2>
+  <ul class="rules" style="text-align:left"></ul>
+  <button id="closeRules" class="wide primary">Fermer</button>
+</div></div>
+
+<script>
+const TARGETS = [321, 421, 521];
+const KEY = 'zap321';
+const ORDER = [20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+function rules(outMode, zapMode, goal) {
+  const list = [
+    "Tout le monde part de 0. 3 fléchettes par tour, les points s'ajoutent.",
+    `Le premier à atteindre exactement ${goal} gagne.`,
+    zapMode === 'volley'
+      ? "Zap : si à la fin de ta volée tu as le même score qu'un adversaire, il retombe à 0."
+      : "Zap : dès qu'une fléchette t'amène au score d'un adversaire, il retombe à 0 et tu continues ta volée."
+        + (outMode === 'double' ? " Si la volée est annulée, ses zaps le sont aussi." : ""),
+    `Si tu dépasses ${goal}, tu recules des points en trop et ta volée continue. À ${goal - 21}, un triple 20 fait ${goal + 39}, soit 39 de trop : tu redescends à ${goal - 39}.`
+  ];
+  if (outMode === 'double') list.push(`Sortie double : la dernière fléchette doit être un double (le 50 compte comme double). Arriver à ${goal} sans double annule la volée.`);
+  return list;
+}
+function renderRules(box, outMode, zapMode, goal) {
+  box.querySelector('.rules').replaceChildren(...rules(outMode, zapMode, goal).map(t => el('li', '', t)));
+}
+
+/* Totaux réalisables en 3 fléchettes, et ceux qui peuvent se terminer par un double */
+const VALUES = [0, 25, 50], DOUBLES = [50];
+for (let n = 1; n <= 20; n++) { VALUES.push(n, 2 * n, 3 * n); DOUBLES.push(2 * n); }
+const POSSIBLE = new Set(), CHECKOUTS = new Set();
+for (const a of VALUES) for (const b of VALUES) {
+  for (const c of VALUES) POSSIBLE.add(a + b + c);
+  for (const d of DOUBLES) CHECKOUTS.add(a + b + d);
+}
+
+const ONE = new Set(VALUES), TWO = new Set();
+for (const a of VALUES) for (const b of VALUES) TWO.add(a + b);
+
+const $ = id => document.getElementById(id);
+let names = ['', ''];
+let out = 'single';
+let target = 321;   // score à atteindre : 321, 421 ou 521
+let zapWhen = 'dart';   // zap : 'dart' (à chaque fléchette) ou 'volley' (fin de volée)
+let input = 'tap';   // 'tap' (cible), 'keys' (clavier), 'total'
+let mult = 1;
+let game = null;
+
+/* ---------- Règles (fonctions pures) ---------- */
+function evaluate(start, darts, outMode, goal) {
+  let s = start, over = 0;
+  for (const d of darts) {
+    s += d.n * d.m;
+    over = 0;
+    if (s > goal) {
+      over = s - goal;
+      s = goal - over;   // on recule des points en trop
+    }
+    if (s === goal) {
+      if (outMode === 'double' && d.m !== 2) return {status: 'bust', reason: 'nodouble', score: start};
+      return {status: 'win', score: s};
+    }
+  }
+  return {status: darts.length === 3 ? 'done' : 'open', score: s, over};
+}
+function evaluateTotal(start, total, outMode, goal) {
+  if (!POSSIBLE.has(total)) return {status: 'invalid', score: start};
+  const s = start + total;
+  // Au-delà, le recul dépend de l'ordre des fléchettes : le total ne suffit pas
+  if (s > goal) return {status: 'detail', score: start};
+  if (s === goal) {
+    if (outMode !== 'double') return {status: 'win', score: s};
+    return CHECKOUTS.has(total) ? {status: 'ask', score: s} : {status: 'bust', reason: 'nodouble', score: start};
+  }
+  return {status: 'done', score: s};
+}
+function victims(players, current, start, score) {
+  if (score === start || score === 0) return [];
+  return players.map((_, i) => i).filter(i => i !== current && players[i].score === score);
+}
+/* Adversaires zappés par les fléchettes de la volée. Une volée annulée ne zappe personne. */
+function zapped(players, current, darts, outMode, zapMode, goal) {
+  const start = players[current].score;
+  const end = evaluate(start, darts, outMode, goal);
+  if (end.status === 'bust') return [];
+  if (zapMode === 'volley') return victims(players, current, start, end.score);
+  const hit = new Set();
+  let before = start;
+  darts.forEach((d, i) => {
+    const after = evaluate(start, darts.slice(0, i + 1), outMode, goal).score;
+    if (d.n) victims(players, current, before, after).forEach(v => hit.add(v));
+    before = after;
+  });
+  return [...hit];
+}
+/* Total seul : quels adversaires ont pu être atteints après la 1re ou la 2e fléchette ? */
+function crossed(players, current, start, total) {
+  return players.map((_, i) => i).filter(i => {
+    const d = players[i].score - start, rest = total - d;
+    if (i === current || players[i].score === 0 || d <= 0 || rest <= 0) return false;
+    return (ONE.has(d) && TWO.has(rest)) || (TWO.has(d) && ONE.has(rest));
+  });
+}
+
+/* ---------- Sauvegarde ---------- */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify({names, out, target, zapWhen, input, game})); } catch (e) {}
+}
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (!d) return;
+    if (Array.isArray(d.names) && d.names.length >= 2) names = d.names.slice(0, 8);
+    if (d.out === 'double') out = 'double';
+    if (TARGETS.includes(d.target)) target = d.target;
+    if (d.zapWhen === 'volley') zapWhen = 'volley';
+    if (['tap', 'keys', 'total'].includes(d.input)) input = d.input;
+    if (d.game && Array.isArray(d.game.players)) { game = d.game; game.total = game.total || ''; game.target = game.target || 321; game.zap = game.zap || 'volley'; }
+  } catch (e) {}
+}
+
+/* ---------- Écran de départ ---------- */
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function renderSetup() {
+  $('names').replaceChildren(...names.map((name, i) => {
+    const row = el('div', 'row');
+    const field = el('input');
+    field.value = name;
+    field.placeholder = 'Joueur ' + (i + 1);
+    field.maxLength = 14;
+    field.setAttribute('aria-label', 'Nom du joueur ' + (i + 1));
+    field.oninput = () => { names[i] = field.value; save(); };
+    row.append(field);
+    if (names.length > 2) {
+      const del = el('button', '', '✕');
+      del.setAttribute('aria-label', 'Retirer le joueur ' + (i + 1));
+      del.onclick = () => { names.splice(i, 1); save(); renderSetup(); };
+      row.append(del);
+    }
+    return row;
+  }));
+  $('add').hidden = names.length >= 8;
+  document.querySelectorAll('[data-zap]').forEach(b => b.setAttribute('aria-pressed', b.dataset.zap === zapWhen));
+  $('zapHint').textContent = zapWhen === 'dart'
+    ? "Une seule fléchette suffit : l'adversaire tombe tout de suite."
+    : "Seul ton score après la volée peut zapper.";
+  document.querySelectorAll('[data-out]').forEach(b => b.setAttribute('aria-pressed', b.dataset.out === out));
+  $('outHint').textContent = out === 'double'
+    ? 'La dernière fléchette doit être un double (ou le 50).'
+    : `N'importe quelle fléchette qui t'amène pile à ${target} gagne.`;
+  document.querySelectorAll('[data-target]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.target === target));
+  $('lead').textContent = `Arrive pile à ${target}. Tombe sur le score d'un adversaire pour le renvoyer à zéro.`;
+  renderRules($('setup'), out, zapWhen, target);
+  $('resume').hidden = !(game && game.winner === null);
+}
+
+function newGame(playerNames, outMode, starter, zapMode = 'dart', goal = 321) {
+  game = {
+    players: playerNames.map(name => ({name, score: 0})),
+    out: outMode, zap: zapMode, target: goal, starter, current: starter, round: 1, darts: [], total: '', history: [], winner: null
+  };
+  mult = 1;
+  $('scores').replaceChildren();
+  $('darts').replaceChildren();
+  save();
+  showGame();
+}
+
+/* ---------- Partie ---------- */
+function show(screen) {
+  $('setup').hidden = screen !== 'setup';
+  $('game').hidden = screen !== 'game';
+  window.scrollTo(0, 0);
+}
+function showSetup() { $('win').hidden = true; renderSetup(); show('setup'); }
+function showGame() { show('game'); render(); wake(); }
+
+function dartLabel(d) {
+  if (d.n === 0) return 'Raté';
+  if (d.n === 25) return d.m === 2 ? 'D25' : '25';
+  return (d.m === 3 ? 'T' : d.m === 2 ? 'D' : '') + d.n;
+}
+function turnResult() {
+  const start = game.players[game.current].score;
+  if (game.total === '') return evaluate(start, game.darts, game.out, game.target);
+  const r = evaluateTotal(start, Number(game.total), game.out, game.target);
+  if (r.status === 'done' && game.zap === 'dart') {
+    const maybe = crossed(game.players, game.current, start, Number(game.total));
+    if (maybe.length) return {status: 'detail', reason: 'zap', score: start, maybe};
+  }
+  return r;
+}
+/* Zaps de la volée en cours, pas encore validée */
+function pendingZaps(r) {
+  if (['invalid', 'detail', 'bust', 'ask'].includes(r.status)) return [];
+  if (game.total !== '') return victims(game.players, game.current, game.players[game.current].score, r.score);
+  return zapped(game.players, game.current, game.darts, game.out, game.zap, game.target);
+}
+function who_(list) { return list.map(i => game.players[i].name).join(', '); }
+function falls(list) { return `${who_(list)} ${list.length > 1 ? 'retombent' : 'retombe'} à 0`; }
+function showZap(list) {
+  list.forEach(i => drain($('scores').children[i]));
+  flash(falls(list) + ' !');
+}
+
+function addDart(n, m, x, y) {
+  if (game.winner !== null || game.total !== '' || turnResult().status !== 'open') return;
+  const before = pendingZaps(turnResult());
+  game.darts.push(x === undefined ? {n, m} : {n, m, x: +x.toFixed(1), y: +y.toFixed(1)});
+  mult = 1;
+  if (navigator.vibrate) navigator.vibrate(20);
+  save();
+  render();
+  if (game.zap === 'dart') {
+    const fresh = pendingZaps(turnResult()).filter(i => !before.includes(i));
+    if (fresh.length) showZap(fresh);
+  }
+}
+function typeDigit(k) {
+  if (game.winner !== null || game.darts.length) return;
+  if (k === 'back') game.total = game.total.slice(0, -1);
+  else {
+    const next = String(Number(game.total + k));
+    if (Number(next) > 180) return;
+    game.total = next;
+  }
+  save();
+  render();
+}
+function setInput(mode) {
+  if (mode === 'total' && game.darts.length) return;
+  if (mode !== 'total') game.total = '';
+  input = mode;
+  mult = 1;
+  save();
+  render();
+}
+
+/* asDouble : réponse à "fini sur un double ?" (mode Total seulement) */
+function validate(asDouble) {
+  let r = turnResult();
+  if (['open', 'invalid', 'detail'].includes(r.status) || game.winner !== null) return;
+  const p = game.players[game.current];
+  if (r.status === 'ask') {
+    if (asDouble === undefined) { $('askTitle').textContent = game.target + ' !'; $('ask').hidden = false; return; }
+    r = asDouble ? {status: 'win', score: r.score} : {status: 'bust', score: p.score};
+  }
+  const hit = r.status === 'bust' ? [] : pendingZaps(r);
+  const announced = game.zap === 'dart' && game.darts.length > 0;   // éclair déjà montré
+  game.history.push({
+    scores: game.players.map(x => x.score),
+    current: game.current, round: game.round, darts: game.darts.slice(), total: game.total
+  });
+  if (game.history.length > 200) game.history.shift();
+
+  p.score = r.score;
+  hit.forEach(i => game.players[i].score = 0);
+  if (r.status === 'win') {
+    game.winner = game.current;
+  } else {
+    game.darts = [];
+    game.total = '';
+    game.current = (game.current + 1) % game.players.length;
+    if (game.current === game.starter) game.round++;
+    if (hit.length && !announced) showZap(hit);
+  }
+  save();
+  render();
+}
+
+function undo() {
+  if (game.winner === null && game.total !== '') {
+    game.total = game.total.slice(0, -1);
+  } else if (game.winner === null && game.darts.length) {
+    game.darts.pop();
+  } else {
+    const h = game.history.pop();
+    if (!h) return;
+    game.players.forEach((p, i) => p.score = h.scores[i]);
+    game.current = h.current;
+    game.round = h.round;
+    game.darts = h.darts;
+    game.total = h.total || '';
+    game.winner = null;
+    if (game.total !== '') input = 'total';
+    else if (game.darts.length && input === 'total') input = 'keys';
+  }
+  $('flash').hidden = true;
+  document.querySelectorAll('.p.drain').forEach(c => c.classList.remove('drain'));
+  save();
+  render();
+}
+
+function message(r, start, hit) {
+  const p = game.players;
+  const each = game.zap === 'dart';
+  if (r.status === 'invalid') return ['bad', `${game.total} est impossible en 3 fléchettes.`];
+  if (r.status === 'win') return ['good', `${game.target} ! Valide pour gagner.`];
+  if (r.status === 'ask') return ['good', `${game.target} ! Valide, puis confirme le double.`];
+  if (r.status === 'bust') {
+    const lost = each && zapped(p, game.current, game.darts.slice(0, -1), game.out, game.zap, game.target).length;
+    return ['bad', `${game.target} sans double : retour à ${start}.${lost ? ' Le zap est annulé.' : ''} Valide pour passer.`];
+  }
+  if (r.reason === 'zap') return ['bad', `Tu as pu zapper ${who_(r.maybe)} en route : passe en Clavier ou Cible.`];
+  if (r.status === 'detail') return ['bad', 'Tu dépasses : passe en Clavier ou Cible, le recul dépend de l\'ordre des fléchettes.'];
+  if (r.over) {
+    const who = who_(hit);
+    const next = !hit.length ? '' : each ? ` ${falls(hit)} !` : r.status === 'done' ? ` Tu vas zapper ${who} !` : ` Arrête-toi là pour zapper ${who}.`;
+    return ['bad', `Dépassé de ${r.over} : tu redescends à ${r.score}.${next}`];
+  }
+  if (hit.length) {
+    if (each) return ['good', `Zap ! ${falls(hit)}. ${r.status === 'done' ? 'Valide.' : 'Continue ta volée.'}`];
+    const who = who_(hit);
+    return ['good', r.status === 'done'
+      ? `Tu vas zapper ${who} ! Valide.`
+      : `Si tu t'arrêtes à ${r.score}, tu zappes ${who} (rate le reste).`];
+  }
+  if (r.status === 'done') return ['', 'Vérifie puis valide.'];
+
+  const max = 60 * (3 - game.darts.length);
+  const tips = [];
+  if (game.target - r.score <= max) tips.push(`+${game.target - r.score} pour gagner`);
+  p.map((x, i) => ({x, diff: x.score - r.score, i}))
+    .filter(o => o.i !== game.current && o.diff > 0 && o.diff <= max)
+    .sort((a, b) => a.diff - b.diff)
+    .slice(0, 2)
+    .forEach(o => tips.push(`+${o.diff} pour zapper ${o.x.name}`));
+  const how = {tap: 'Touche la zone atteinte sur la cible.', keys: 'Simple, Double ou Triple, puis le numéro.', total: 'Tape le total de la volée.'};
+  return ['', tips.join(' · ') || how[input]];
+}
+
+/* Les cartes sont gardées d'un tour à l'autre pour que les barres s'animent */
+function renderScores(hit) {
+  const box = $('scores');
+  const n = game.players.length;
+  if (box.children.length !== n) {
+    box.replaceChildren(...game.players.map(() => {
+      const card = el('div', 'p');
+      const bar = el('div', 'bar');
+      bar.append(el('i'));
+      card.append(el('div', 'n'), el('div', 's'), el('div', 'r'), bar);
+      return card;
+    }));
+  }
+  box.style.setProperty('--cols', n <= 4 ? n : Math.ceil(n / 2));
+  game.players.forEach((p, i) => {
+    const card = box.children[i];
+    card.classList.toggle('on', i === game.current);
+    card.classList.toggle('victim', hit.includes(i));
+    card.querySelector('.n').textContent = p.name;
+    // à chaque fléchette, le zappé tombe à 0 sans attendre la validation
+    const score = game.zap === 'dart' && hit.includes(i) ? 0 : p.score;
+    card.querySelector('.s').textContent = score;
+    card.querySelector('.r').textContent = 'reste ' + (game.target - score);
+    card.querySelector('.bar i').style.width = (100 * score / game.target) + '%';
+  });
+}
+function drain(card) {
+  if (!card) return;
+  card.classList.add('drain');
+  setTimeout(() => card.classList.remove('drain'), 3200);
+}
+
+function renderSlots(r) {
+  let cells;
+  if (input === 'total' && !game.darts.length) {
+    cells = [el('div', game.total !== '' ? 'full span' : 'span', game.total !== '' ? 'Total : ' + game.total : 'Total : …')];
+  } else {
+    cells = [0, 1, 2].map(i => {
+      const d = game.darts[i];
+      return el('div', d ? 'full' : '', d ? dartLabel(d) : '·');
+    });
+  }
+  cells.push(el('div', 'sum', '→ ' + r.score));
+  $('slots').replaceChildren(...cells);
+}
+
+function render() {
+  const cur = game.current;
+  const start = game.players[cur].score;
+  const over = game.winner !== null;
+  const r = turnResult();
+  const hit = over ? [] : pendingZaps(r);
+
+  $('turnInfo').replaceChildren(
+    document.createTextNode('À ' + game.players[cur].name + ' de jouer'),
+    el('small', '', `Tour ${game.round} · ${game.target} · fin en ${game.out === 'double' ? 'double' : 'simple'}`)
+  );
+  renderScores(hit);
+  renderSlots(r);
+  renderDarts();
+
+  const [cls, text] = message(r, start, hit);
+  $('msg').className = cls;
+  $('msg').textContent = text;
+
+  const locked = over || r.status !== 'open';
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === input));
+  document.querySelector('[data-mode="total"]').disabled = game.darts.length > 0;
+  $('board').classList.toggle('locked', input !== 'tap');
+  $('pad').hidden = input === 'tap';
+  $('keys').hidden = input !== 'keys';
+  $('numpad').hidden = input !== 'total';
+  $('keys').querySelectorAll('button').forEach(b => {
+    if (b.dataset.mult) {
+      b.setAttribute('aria-pressed', +b.dataset.mult === mult);
+      b.disabled = locked;
+    } else {
+      const bull = b.dataset.key === '25';
+      b.disabled = locked || (bull && mult === 3);
+    }
+  });
+  $('numpad').querySelectorAll('button').forEach(b => b.disabled = over || game.darts.length > 0);
+
+  $('validate').disabled = over || ['open', 'invalid', 'detail'].includes(r.status);
+  $('miss').disabled = input === 'total' ? over || game.darts.length > 0 : locked;
+  $('undo').disabled = !game.darts.length && game.total === '' && !game.history.length;
+
+  $('win').hidden = !over;
+  if (over) {
+    const w = game.players[game.winner];
+    $('winName').textContent = w.name;
+    $('winText').textContent = `gagne à ${game.target} au tour ${game.round} !`;
+    $('ranking').replaceChildren(...[...game.players].sort((a, b) => b.score - a.score).map(p => {
+      const tr = el('tr');
+      tr.append(el('td', '', p.name), el('td', '', p.score));
+      return tr;
+    }));
+  }
+}
+
+let flashTimer;
+function flash(text) {
+  $('flashText').textContent = text;
+  $('flash').hidden = false;
+  if (navigator.vibrate) navigator.vibrate([80, 40, 160]);
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => $('flash').hidden = true, 2000);
+}
+
+/* Garde l'écran allumé pendant la partie (si le navigateur le permet) */
+let lock = null;
+async function wake() {
+  try {
+    if ('wakeLock' in navigator && (!lock || lock.released)) lock = await navigator.wakeLock.request('screen');
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && !$('game').hidden) wake();
+});
+
+/* ---------- Cible ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function svg(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function pt(r, deg) {
+  const a = deg * Math.PI / 180;
+  return [+(r * Math.sin(a)).toFixed(2), +(-r * Math.cos(a)).toFixed(2)];
+}
+/* Où planter la fléchette : à l'endroit touché, sinon au milieu de la zone saisie */
+function spot(d, i) {
+  if (d.x !== undefined) return [d.x, d.y];
+  if (d.n === 0) return null;
+  if (d.n === 25) return pt(d.m === 2 ? 4 : 11, i * 120 + 60);
+  return pt(d.m === 3 ? 57 : d.m === 2 ? 91 : 74, ORDER.indexOf(d.n) * 18 + (i - 1) * 5);
+}
+function renderDarts() {
+  const layer = $('darts');
+  const wanted = new Map();
+  game.darts.forEach((d, i) => { if (spot(d, i)) wanted.set(JSON.stringify([d, i]), [d, i]); });
+  [...layer.children].forEach(c => { if (!wanted.has(c.dataset.k)) c.remove(); else wanted.delete(c.dataset.k); });
+  for (const [k, [d, i]] of wanted) {
+    const [x, y] = spot(d, i);
+    const g = svg('g', {transform: `translate(${x} ${y})`, 'data-k': k}, layer);
+    const drop = svg('g', {class: 'drop'}, g);
+    svg('circle', {r: 4.6}, drop);
+    svg('text', {'text-anchor': 'middle', 'dominant-baseline': 'central'}, drop).textContent = i + 1;
+  }
+}
+function drawBoard() {
+  const board = $('board');
+  const sector = (r1, r2, a0, a1) =>
+    `M${pt(r2, a0)}A${r2} ${r2} 0 0 1 ${pt(r2, a1)}L${pt(r1, a1)}A${r1} ${r1} 0 0 0 ${pt(r1, a0)}Z`;
+  const wire = {stroke: '#c4ccc8', 'stroke-width': .5};
+
+  svg('circle', {r: 110, fill: '#111614', 'data-n': 0, 'data-m': 1, ...wire}, board);
+  // Double et triple un peu plus larges qu'en vrai, pour rester touchables
+  const rings = [[15, 52, 1], [52, 62, 3], [62, 86, 1], [86, 96, 2]];
+  ORDER.forEach((num, i) => {
+    for (const [r1, r2, m] of rings) {
+      const fill = m === 1
+        ? (i % 2 ? 'var(--cream)' : 'var(--black)')
+        : (i % 2 ? 'var(--green)' : 'var(--red)');
+      svg('path', {d: sector(r1, r2, i * 18 - 9, i * 18 + 9), fill, 'data-n': num, 'data-m': m, ...wire}, board);
+    }
+    const [x, y] = pt(103, i * 18);
+    svg('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'}, board).textContent = num;
+  });
+  svg('circle', {r: 15, fill: 'var(--green)', 'data-n': 25, 'data-m': 1, ...wire}, board);
+  svg('circle', {r: 7, fill: 'var(--red)', 'data-n': 25, 'data-m': 2, ...wire}, board);
+  svg('g', {id: 'darts'}, board);
+
+  board.addEventListener('click', e => {
+    const t = e.target.closest('[data-n]');
+    if (!t || input !== 'tap') return;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(board.getScreenCTM().inverse());
+    addDart(+t.dataset.n, +t.dataset.m, p.x, p.y);
+  });
+}
+
+/* ---------- Claviers ---------- */
+function buildPads() {
+  const key = (parent, label, col, row, attrs, onclick) => {
+    const b = el('button', '', label);
+    b.style.gridColumn = col;
+    b.style.gridRow = row;
+    Object.assign(b.dataset, attrs);
+    b.onclick = onclick;
+    parent.append(b);
+  };
+  ['Simple', 'Double', 'Triple'].forEach((label, i) =>
+    key($('keys'), label, 1, i + 1, {mult: i + 1}, () => { mult = i + 1; render(); }));
+  [...Array(20).keys()].map(i => i + 1).concat(25).forEach((n, i) =>
+    key($('keys'), n, 2 + i % 7, 1 + Math.floor(i / 7), {key: n}, () => addDart(n, mult)));
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach((n, i) =>
+    key($('numpad'), n, 1 + i % 5, 1 + Math.floor(i / 5), {digit: n}, () => typeDigit(String(n))));
+  key($('numpad'), '⌫', 6, '1 / span 2', {digit: 'back'}, () => typeDigit('back'));
+}
+
+/* ---------- Démarrage ---------- */
+document.querySelectorAll('[data-target]').forEach(b => b.onclick = () => { target = +b.dataset.target; save(); renderSetup(); });
+document.querySelectorAll('[data-zap]').forEach(b => b.onclick = () => { zapWhen = b.dataset.zap; save(); renderSetup(); });
+document.querySelectorAll('[data-out]').forEach(b => b.onclick = () => { out = b.dataset.out; save(); renderSetup(); });
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setInput(b.dataset.mode));
+$('add').onclick = () => { names.push(''); save(); renderSetup(); };
+/* Pas de confirm() : les aperçus et certaines applis bloquent ces fenêtres */
+function launch() {
+  $('stop').hidden = true;
+  newGame(names.map((n, i) => n.trim() || 'Joueur ' + (i + 1)), out, 0, zapWhen, target);
+}
+$('start').onclick = () => {
+  const running = game && game.winner === null && (game.history.length || game.darts.length || game.total !== '');
+  if (running) $('stop').hidden = false;
+  else launch();
+};
+$('stopYes').onclick = launch;
+$('stopNo').onclick = () => $('stop').hidden = true;
+$('resume').onclick = showGame;
+$('quit').onclick = showSetup;
+$('help').onclick = () => { renderRules($('rulesBox'), game.out, game.zap, game.target); $('rulesBox').hidden = false; };
+$('closeRules').onclick = () => $('rulesBox').hidden = true;
+$('miss').onclick = () => {
+  if (input !== 'total') return addDart(0, 1);
+  game.total = '0';
+  save();
+  render();
+};
+$('validate').onclick = () => validate();
+$('askYes').onclick = () => { $('ask').hidden = true; validate(true); };
+$('askNo').onclick = () => { $('ask').hidden = true; validate(false); };
+$('askBack').onclick = () => $('ask').hidden = true;
+$('undo').onclick = undo;
+$('winUndo').onclick = undo;
+$('flash').onclick = () => $('flash').hidden = true;
+$('again').onclick = () => newGame(game.players.map(p => p.name), game.out, (game.starter + 1) % game.players.length, game.zap, game.target);
+$('newGame').onclick = showSetup;
+
+drawBoard();
+buildPads();
+load();
+renderSetup();
+</script>
+</body>
+</html>

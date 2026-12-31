@@ -1,1 +1,18 @@
-# zap-321
+# 321 Zap
+
+Compteur de points pour jouer au 321 Zap sur une vraie cible de fléchettes (téléphone ou tablette).
+
+## Règles appliquées
+- 2 à 8 joueurs, départ à 0, 3 fléchettes par tour.
+- Score à atteindre au choix : 321, 421 ou 521. Le premier qui l'atteint exactement gagne.
+- Zap : dès qu'une fléchette t'amène au score d'un adversaire, il retombe à 0 et tu continues ta volée (option : seulement à la fin de la volée). Une volée annulée annule ses zaps.
+- Dépassement : on recule des points en trop et la volée continue.
+- Fin simple ou double (au choix). En fin double, le 50 compte comme double.
+
+Base : https://www.godart.app/regles-flechettes/321-zap (avec les choix de la maison ci-dessus).
+
+## Saisie
+Trois modes au choix pendant la partie : **Cible** (toucher la zone), **Clavier** (Simple, Double ou Triple puis le numéro), **Total** (total de la volée). Avec le zap à chaque fléchette, Total demande le détail quand un adversaire a pu être zappé en cours de volée.
+
+## Installer sur l'écran d'accueil
+iPhone / iPad (Safari) : Partager, puis « Sur l'écran d'accueil ». Android (Chrome) : menu, puis « Ajouter à l'écran d'accueil ».
