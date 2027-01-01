@@ -98,12 +98,20 @@ header button{width:2.9rem;min-height:2.5rem;padding:0;flex:none}
 #mode{grid-area:mode;display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;align-self:end}
 #mode button{min-height:2rem;padding:.2rem;font-size:.85rem}
 #pad{grid-area:pad;min-width:0}
-#keys{display:grid;grid-template-columns:1.9fr repeat(7,minmax(0,1fr));gap:.25rem}
-#keys button,#numpad button{min-height:2.5rem;padding:0;border-radius:.45rem}
-#keys button[data-mult]{font-size:.8rem}
-#numpad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25rem}
-
-.actions{grid-area:actions;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:.5rem}
+#keys,#numpad{display:grid;gap:.35rem;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
+#keys{grid-template-columns:repeat(15,minmax(0,1fr))}
+#keys button{grid-column:span 3}
+#keys button[data-mult]{grid-column:span 5;font-size:1.05rem}
+#keys button[data-key="25"]{grid-column:span 15}
+#numpad{grid-template-columns:repeat(3,minmax(0,1fr))}
+#keys button,#numpad button{min-height:0;padding:0;border-radius:.6rem;font-size:1.45rem}
+#numpad button[data-ok]:not(:disabled){background:var(--zap);border-color:var(--zap)}
+/* Clavier et Total : pas de cible, les touches prennent toute la place */
+#game.padmode{grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto;
+  grid-template-areas:"head" "scores" "slots" "msg" "mode" "pad" "actions"}
+#game.padmode #boardWrap{display:none}
+#game.padmode #pad{display:flex;flex-direction:column;min-height:0}
+.actions{grid-area:actions;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .actions button{min-height:3.1rem;padding-left:.3rem;padding-right:.3rem;white-space:nowrap}
 
 /* Paysage : cible à gauche sur toute la hauteur, scores et saisie à droite */
@@ -111,6 +119,8 @@ header button{width:2.9rem;min-height:2.5rem;padding:0;flex:none}
   #game{max-width:90rem;column-gap:1rem;
     grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto auto auto minmax(1.5rem,1fr) auto auto;
     grid-template-areas:"board head" "board scores" "board slots" "board msg" "board pad" "mode actions"}
+  #game.padmode{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;
+    grid-template-areas:"head pad" "scores pad" "slots pad" "msg pad" ". pad" "mode pad" "actions pad"}
 }
 /* Écrans peu hauts (petit téléphone, téléphone couché) : version compacte */
 @media (max-height:620px){
@@ -124,11 +134,12 @@ header button{width:2.9rem;min-height:2.5rem;padding:0;flex:none}
   #slots div{min-height:1.7rem}
   #msg{min-height:2rem;font-size:.78rem;line-height:1.15}
   #mode button{min-height:1.7rem}
-  #keys button,#numpad button{min-height:1.9rem}
+  #keys,#numpad{gap:.2rem}
+  #keys button,#numpad button{font-size:1.15rem}
+  #keys button[data-mult]{font-size:.85rem}
   .actions button{min-height:2.3rem;padding-top:.2rem;padding-bottom:.2rem}
 }
 @media (max-height:350px){
-  #keys button,#numpad button{min-height:1.75rem}
   #msg{min-height:1.8rem}
 }
 /* Grands écrans (tablette) : lisible de loin */
@@ -137,8 +148,8 @@ header button{width:2.9rem;min-height:2.5rem;padding:0;flex:none}
   .bar{height:.55rem}
   #slots div{min-height:2.9rem;font-size:1.15rem}
   #msg{font-size:1.05rem}
-  #keys button,#numpad button{min-height:3.1rem;font-size:1.1rem}
-  #keys button[data-mult]{font-size:.9rem}
+  #keys button,#numpad button{font-size:2rem}
+  #keys button[data-mult]{font-size:1.4rem}
 }
 
 .over{position:fixed;inset:0;background:rgba(6,18,13,.94);display:flex;text-align:center;padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);z-index:10;overflow:auto}
@@ -217,7 +228,6 @@ td+td{text-align:right;font-variant-numeric:tabular-nums lining-nums}
     <div class="actions">
       <button id="undo">↶ Annuler</button>
       <button id="miss">Raté</button>
-      <button id="validate" class="primary">Valider</button>
     </div>
   </section>
 </main>
@@ -414,7 +424,7 @@ function renderSetup() {
 function newGame(playerNames, outMode, starter, zapMode = 'dart', goal = 321) {
   game = {
     players: playerNames.map(name => ({name, score: 0})),
-    out: outMode, zap: zapMode, target: goal, starter, current: starter, round: 1, darts: [], total: '', history: [], winner: null
+    out: outMode, zap: zapMode, target: goal, last: '', starter, current: starter, round: 1, darts: [], total: '', history: [], winner: null
   };
   mult = 1;
   $('scores').replaceChildren();
@@ -430,7 +440,7 @@ function show(screen) {
   window.scrollTo(0, 0);
 }
 function showSetup() { $('win').hidden = true; renderSetup(); show('setup'); }
-function showGame() { show('game'); render(); wake(); }
+function showGame() { show('game'); render(); wake(); autoValidate(); }
 
 function dartLabel(d) {
   if (d.n === 0) return 'Raté';
@@ -472,6 +482,15 @@ function addDart(n, m, x, y) {
     const fresh = pendingZaps(turnResult()).filter(i => !before.includes(i));
     if (fresh.length) showZap(fresh);
   }
+  autoValidate();
+}
+/* Plus de bouton Valider : la volée passe d'elle-même dès qu'elle est complète */
+function autoValidate() {
+  if (game.winner !== null) return;
+  // Total de 1 à 18 : un autre chiffre peut encore suivre (18 -> 180), on attend OK
+  const n = Number(game.total);
+  if (game.total !== '' && n > 0 && n * 10 <= 180) return;
+  validate();
 }
 function typeDigit(k) {
   if (game.winner !== null || game.darts.length) return;
@@ -483,6 +502,7 @@ function typeDigit(k) {
   }
   save();
   render();
+  if (k !== 'back') autoValidate();
 }
 function setInput(mode) {
   if (mode === 'total' && game.darts.length) return;
@@ -509,6 +529,14 @@ function validate(asDouble) {
     current: game.current, round: game.round, darts: game.darts.slice(), total: game.total
   });
   if (game.history.length > 200) game.history.shift();
+  // Rappel affiché au joueur suivant : l'écran a déjà changé, il faut savoir ce qui s'est passé
+  const after = i => evaluate(p.score, game.darts.slice(0, i + 1), game.out, game.target);
+  const bounced = game.darts.some((d, i) => after(i).over > 0);
+  const lost = r.status === 'bust' && game.zap === 'dart'
+    && zapped(game.players, game.current, game.darts.slice(0, -1), game.out, game.zap, game.target).length;
+  game.last = r.status === 'bust'
+    ? `${p.name} : volée annulée (toujours ${p.score})${lost ? ', zap annulé' : ''}`
+    : `${p.name} : ${bounced ? 'dépassé, ' : ''}${p.score} → ${r.score}`;
 
   p.score = r.score;
   hit.forEach(i => game.players[i].score = 0);
@@ -536,11 +564,12 @@ function undo() {
     game.players.forEach((p, i) => p.score = h.scores[i]);
     game.current = h.current;
     game.round = h.round;
-    game.darts = h.darts;
-    game.total = h.total || '';
     game.winner = null;
-    if (game.total !== '') input = 'total';
-    else if (game.darts.length && input === 'total') input = 'keys';
+    game.last = '';
+    game.total = (h.total || '').slice(0, -1);
+    game.darts = h.darts.slice(0, -1);
+    if (h.total) input = 'total';
+    else if (input === 'total') input = 'keys';
   }
   $('flash').hidden = true;
   document.querySelectorAll('.p.drain').forEach(c => c.classList.remove('drain'));
@@ -552,11 +581,11 @@ function message(r, start, hit) {
   const p = game.players;
   const each = game.zap === 'dart';
   if (r.status === 'invalid') return ['bad', `${game.total} est impossible en 3 fléchettes.`];
-  if (r.status === 'win') return ['good', `${game.target} ! Valide pour gagner.`];
-  if (r.status === 'ask') return ['good', `${game.target} ! Valide, puis confirme le double.`];
+  if (r.status === 'win') return ['good', `${game.target} ! OK pour gagner.`];
+  if (r.status === 'ask') return ['good', `${game.target} ! OK, puis confirme le double.`];
   if (r.status === 'bust') {
     const lost = each && zapped(p, game.current, game.darts.slice(0, -1), game.out, game.zap, game.target).length;
-    return ['bad', `${game.target} sans double : retour à ${start}.${lost ? ' Le zap est annulé.' : ''} Valide pour passer.`];
+    return ['bad', `${game.target} sans double : retour à ${start}.${lost ? ' Le zap est annulé.' : ''} OK pour passer.`];
   }
   if (r.reason === 'zap') return ['bad', `Tu as pu zapper ${who_(r.maybe)} en route : passe en Clavier ou Cible.`];
   if (r.status === 'detail') return ['bad', 'Tu dépasses : passe en Clavier ou Cible, le recul dépend de l\'ordre des fléchettes.'];
@@ -566,13 +595,13 @@ function message(r, start, hit) {
     return ['bad', `Dépassé de ${r.over} : tu redescends à ${r.score}.${next}`];
   }
   if (hit.length) {
-    if (each) return ['good', `Zap ! ${falls(hit)}. ${r.status === 'done' ? 'Valide.' : 'Continue ta volée.'}`];
+    if (each && r.status !== 'done') return ['good', `Zap ! ${falls(hit)}. Continue ta volée.`];
     const who = who_(hit);
     return ['good', r.status === 'done'
-      ? `Tu vas zapper ${who} ! Valide.`
+      ? `Tu vas zapper ${who} ! Appuie sur OK.`
       : `Si tu t'arrêtes à ${r.score}, tu zappes ${who} (rate le reste).`];
   }
-  if (r.status === 'done') return ['', 'Vérifie puis valide.'];
+  if (r.status === 'done') return ['', 'Appuie sur OK, ou tape un autre chiffre.'];
 
   const max = 60 * (3 - game.darts.length);
   const tips = [];
@@ -582,8 +611,9 @@ function message(r, start, hit) {
     .sort((a, b) => a.diff - b.diff)
     .slice(0, 2)
     .forEach(o => tips.push(`+${o.diff} pour zapper ${o.x.name}`));
-  const how = {tap: 'Touche la zone atteinte sur la cible.', keys: 'Simple, Double ou Triple, puis le numéro.', total: 'Tape le total de la volée.'};
-  return ['', tips.join(' · ') || how[input]];
+  const how = {tap: 'Touche la zone atteinte sur la cible.', keys: 'Simple, Double ou Triple, puis le numéro.', total: 'Tape le total (de 1 à 18, termine par OK).'};
+  const recap = !game.darts.length && game.last ? `✓ ${game.last}` : '';
+  return ['', [recap, tips.join(' · ')].filter(Boolean).join(' · ') || how[input]];
 }
 
 /* Les cartes sont gardées d'un tour à l'autre pour que les barres s'animent */
@@ -655,6 +685,7 @@ function render() {
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === input));
   document.querySelector('[data-mode="total"]').disabled = game.darts.length > 0;
   $('board').classList.toggle('locked', input !== 'tap');
+  $('game').classList.toggle('padmode', input !== 'tap');
   $('pad').hidden = input === 'tap';
   $('keys').hidden = input !== 'keys';
   $('numpad').hidden = input !== 'total';
@@ -667,9 +698,9 @@ function render() {
       b.disabled = locked || (bull && mult === 3);
     }
   });
-  $('numpad').querySelectorAll('button').forEach(b => b.disabled = over || game.darts.length > 0);
+  $('numpad').querySelectorAll('button').forEach(b => b.disabled = over || game.darts.length > 0
+    || (!!b.dataset.ok && ['open', 'invalid', 'detail'].includes(r.status)));
 
-  $('validate').disabled = over || ['open', 'invalid', 'detail'].includes(r.status);
   $('miss').disabled = input === 'total' ? over || game.darts.length > 0 : locked;
   $('undo').disabled = !game.darts.length && game.total === '' && !game.history.length;
 
@@ -771,21 +802,21 @@ function drawBoard() {
 
 /* ---------- Claviers ---------- */
 function buildPads() {
-  const key = (parent, label, col, row, attrs, onclick) => {
+  const key = (parent, label, attrs, onclick) => {
     const b = el('button', '', label);
-    b.style.gridColumn = col;
-    b.style.gridRow = row;
     Object.assign(b.dataset, attrs);
     b.onclick = onclick;
     parent.append(b);
   };
   ['Simple', 'Double', 'Triple'].forEach((label, i) =>
-    key($('keys'), label, 1, i + 1, {mult: i + 1}, () => { mult = i + 1; render(); }));
-  [...Array(20).keys()].map(i => i + 1).concat(25).forEach((n, i) =>
-    key($('keys'), n, 2 + i % 7, 1 + Math.floor(i / 7), {key: n}, () => addDart(n, mult)));
-  [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach((n, i) =>
-    key($('numpad'), n, 1 + i % 5, 1 + Math.floor(i / 5), {digit: n}, () => typeDigit(String(n))));
-  key($('numpad'), '⌫', 6, '1 / span 2', {digit: 'back'}, () => typeDigit('back'));
+    key($('keys'), label, {mult: i + 1}, () => { mult = i + 1; render(); }));
+  [...Array(20).keys()].map(i => i + 1).concat(25).forEach(n =>
+    key($('keys'), n, {key: n}, () => addDart(n, mult)));
+  const digit = n => key($('numpad'), n, {digit: n}, () => typeDigit(String(n)));
+  [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(digit);
+  key($('numpad'), '⌫', {digit: 'back'}, () => typeDigit('back'));
+  digit(0);
+  key($('numpad'), 'OK', {ok: 1}, () => validate());
 }
 
 /* ---------- Démarrage ---------- */
@@ -815,8 +846,8 @@ $('miss').onclick = () => {
   game.total = '0';
   save();
   render();
+  autoValidate();
 };
-$('validate').onclick = () => validate();
 $('askYes').onclick = () => { $('ask').hidden = true; validate(true); };
 $('askNo').onclick = () => { $('ask').hidden = true; validate(false); };
 $('askBack').onclick = () => $('ask').hidden = true;

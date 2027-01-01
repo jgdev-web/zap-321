@@ -12,7 +12,7 @@ Compteur de points pour jouer au 321 Zap sur une vraie cible de fléchettes (té
 Base : https://www.godart.app/regles-flechettes/321-zap (avec les choix de la maison ci-dessus).
 
 ## Saisie
-Trois modes au choix pendant la partie : **Cible** (toucher la zone), **Clavier** (Simple, Double ou Triple puis le numéro), **Total** (total de la volée). Avec le zap à chaque fléchette, Total demande le détail quand un adversaire a pu être zappé en cours de volée.
+Trois modes au choix pendant la partie : **Cible** (toucher la zone), **Clavier** (Simple, Double ou Triple puis le numéro), **Total** (total de la volée). Pas de bouton Valider : on passe au joueur suivant dès la 3e fléchette ou le total saisi (de 1 à 18, terminer par OK). **Annuler** efface la dernière saisie, même après le changement de joueur. Avec le zap à chaque fléchette, Total demande le détail quand un adversaire a pu être zappé en cours de volée.
 
 ## Installer sur l'écran d'accueil
 iPhone / iPad (Safari) : Partager, puis « Sur l'écran d'accueil ». Android (Chrome) : menu, puis « Ajouter à l'écran d'accueil ».
